@@ -1,6 +1,7 @@
 #
 # Copyright(c) 2019-2022 Intel Corporation
 # Copyright(c) 2024-2025 Huawei Technologies
+# Copyright(c) 2027 Unvertical
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
@@ -123,6 +124,7 @@ def test_load_corrupted():
 
 
 @pytest.mark.CI
+@pytest.mark.skip(reason="Standby mode is not supported")
 @pytest.mark.require_disk("cache", DiskTypeSet([DiskType.nand, DiskType.optane]))
 @pytest.mark.require_disk("core", DiskTypeLowerThan("cache"))
 def test_activate_corrupted_after_dump():

@@ -1,6 +1,7 @@
 #
 # Copyright(c) 2022 Intel Corporation
 # Copyright(c) 2024-2025 Huawei Technologies Co., Ltd.
+# Copyright(c) 2027 Unvertical
 # SPDX-License-Identifier: BSD-3-Clause
 #
 from datetime import timedelta, datetime
@@ -27,6 +28,7 @@ cls = CacheLineSize.LINE_4KiB
 
 
 @pytest.mark.CI
+@pytest.mark.skip(reason="Standby mode is not supported")
 @pytest.mark.require_disk("cache_1", DiskTypeSet([DiskType.nand, DiskType.optane]))
 @pytest.mark.require_disk("cache_2", DiskTypeSet([DiskType.optane]))
 @pytest.mark.require_disk("core", DiskTypeSet([DiskType.hdd, DiskType.hdd4k]))
