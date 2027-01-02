@@ -1,7 +1,7 @@
 #
 # Copyright(c) 2020-2021 Intel Corporation
 # Copyright(c) 2024-2025 Huawei Technologies Co., Ltd.
-# Copyright(c) 2026 Unvertical
+# Copyright(c) 2026-2027 Unvertical
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
@@ -16,6 +16,7 @@ from api.cas.casadm import OutputFormat, print_statistics, start_cache
 from core.test_run import TestRun
 from storage_devices.disk import DiskType, DiskTypeSet, DiskTypeLowerThan
 from test_tools.dd import Dd
+from test_tools.udev import Udev
 from type_def.size import Size, Unit
 
 iterations = 4
@@ -46,6 +47,9 @@ def test_output_consistency(cache_mode):
         core_dev.create_partitions([cache_size * 4])
         core_part = core_dev.partitions[0]
         blocks_in_cache = int(cache_size / cache_line_size.value)
+
+    with TestRun.step("Disable udev"):
+        Udev.disable()
 
     with TestRun.step("Start cache and add core"):
         cache = start_cache(cache_part, cache_mode, cache_line_size, force=True)
@@ -81,6 +85,9 @@ def test_output_consistency(cache_mode):
             compare_csv_and_table(cache_csv_stats, cache_table_stats)
             TestRun.LOGGER.info("Core stats comparison")
             compare_csv_and_table(core_csv_stats, core_table_stats)
+
+    with TestRun.step("Enable udev"):
+        Udev.enable()
 
 
 def get_stats_from_csv(output):
