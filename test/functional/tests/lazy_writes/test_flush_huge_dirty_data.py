@@ -1,7 +1,7 @@
 #
 # Copyright(c) 2020-2021 Intel Corporation
 # Copyright(c) 2024-2025 Huawei Technologies
-# Copyright(c) 2026 Unvertical
+# Copyright(c) 2026-2027 Unvertical
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
@@ -75,7 +75,7 @@ def test_flush_over_640_gibibytes_with_fs(cache_mode, fs):
             .read_write(ReadWrite.write)
             .block_size(bs)
             .direct()
-            .io_depth(256)
+            .io_depth(16)
             .target(test_file_main.full_path)
             .size(file_size)
         )
@@ -167,7 +167,7 @@ def test_flush_over_640_gibibytes_raw_device(cache_mode):
             .read_write(ReadWrite.write)
             .block_size(bs)
             .direct()
-            .io_depth(256)
+            .io_depth(16)
             .target(core)
             .size(file_size)
         )
