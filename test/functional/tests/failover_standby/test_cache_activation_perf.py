@@ -1,6 +1,7 @@
 #
 # Copyright(c) 2022 Intel Corporation
 # Copyright(c) 2024-2025 Huawei Technologies Co., Ltd.
+# Copyright(c) 2027 Unvertical
 # SPDX-License-Identifier: BSD-3-Clause
 #
 from datetime import timedelta, datetime
@@ -15,7 +16,7 @@ from test_tools.udev import Udev
 from type_def.size import Size, Unit
 from storage_devices.disk import DiskType, DiskTypeSet
 from storage_devices.device import Device
-from api.cas import casadm, dmesg
+from api.cas import casadm
 from api.cas.cache_config import CleaningPolicy, CacheMode, CacheLineSize, SeqCutOffPolicy
 
 activation_time_threshold = timedelta(seconds=10)
@@ -27,6 +28,7 @@ cls = CacheLineSize.LINE_4KiB
 
 
 @pytest.mark.CI
+@pytest.mark.skip(reason="Standby mode is not supported")
 @pytest.mark.require_disk("cache_1", DiskTypeSet([DiskType.nand, DiskType.optane]))
 @pytest.mark.require_disk("cache_2", DiskTypeSet([DiskType.optane]))
 @pytest.mark.require_disk("core", DiskTypeSet([DiskType.hdd, DiskType.hdd4k]))
@@ -104,8 +106,7 @@ def test_cache_activation_time(prefill):
                                      f"occupancy={stats.usage_stats.occupancy}%")
 
     with TestRun.step("Get metadata size"):
-        dmesg_out = TestRun.executor.run_expect_success("dmesg").stdout
-        md_size = dmesg.get_metadata_size_on_device(dmesg_out)
+        md_size = cache.get_metadata_size_on_disk()
 
     with TestRun.step("Stop the cache without flushing."):
         cache.stop(no_data_flush=True)

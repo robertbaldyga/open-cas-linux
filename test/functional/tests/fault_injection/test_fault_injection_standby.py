@@ -1,13 +1,13 @@
 #
 # Copyright(c) 2019-2022 Intel Corporation
 # Copyright(c) 2024-2025 Huawei Technologies
+# Copyright(c) 2027 Unvertical
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
 import pytest
 
 from api.cas import casadm
-from api.cas import dmesg
 from core.test_run import TestRun
 from storage_devices.disk import DiskType, DiskTypeSet, DiskTypeLowerThan
 from type_def.size import Size, Unit
@@ -123,6 +123,7 @@ def test_load_corrupted():
 
 
 @pytest.mark.CI
+@pytest.mark.skip(reason="Standby mode is not supported")
 @pytest.mark.require_disk("cache", DiskTypeSet([DiskType.nand, DiskType.optane]))
 @pytest.mark.require_disk("core", DiskTypeLowerThan("cache"))
 def test_activate_corrupted_after_dump():
@@ -194,8 +195,7 @@ def prepare_md_dump(cache_device, core_device, cls, cache_id):
         cache.add_core(core_device)
 
     with TestRun.step("Get metadata size"):
-        dmesg_out = TestRun.executor.run_expect_success("dmesg").stdout
-        md_size = dmesg.get_metadata_size_on_device(dmesg_out)
+        md_size = cache.get_metadata_size_on_disk()
 
     with TestRun.step("Dump the metadata of the cache"):
         dump_file_path = "/tmp/test_activate_corrupted.dump"

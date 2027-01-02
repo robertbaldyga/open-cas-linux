@@ -1,7 +1,7 @@
 #
 # Copyright(c) 2022 Intel Corporation
 # Copyright(c) 2024-2025 Huawei Technologies Co., Ltd.
-# Copyright(c) 2026 Unvertical
+# Copyright(c) 2026-2027 Unvertical
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
@@ -76,6 +76,7 @@ def timed_async_power_cycle():
         )
 
 
+@pytest.mark.skip(reason="Standby mode is not supported")
 @pytest.mark.os_dependent
 @pytest.mark.multidut(2)
 @pytest.mark.require_disk("cache_dev", DiskTypeSet([DiskType.optane]))
@@ -337,6 +338,7 @@ def test_failover_during_background_cleaning(cache_mode, cls, cleaning_policy, n
             TestRun.executor.wait_for_connection()
 
 
+@pytest.mark.skip(reason="Standby mode is not supported")
 @pytest.mark.os_dependent
 @pytest.mark.multidut(2)
 @pytest.mark.require_disk("cache_dev", DiskTypeSet([DiskType.optane]))
@@ -588,6 +590,7 @@ def test_failover_during_dirty_flush(cache_mode, cls, num_iterations):
             TestRun.executor.wait_for_connection()
 
 
+@pytest.mark.skip(reason="Standby mode is not supported")
 @pytest.mark.os_dependent
 @pytest.mark.multidut(2)
 @pytest.mark.require_disk("cache_dev", DiskTypeSet([DiskType.optane]))
@@ -877,6 +880,7 @@ def test_failover_during_io_with_eviction(cache_mode, cls, cleaning_policy, num_
             TestRun.executor.wait_for_connection()
 
 
+@pytest.mark.skip(reason="Standby mode is not supported")
 @pytest.mark.os_dependent
 @pytest.mark.multidut(2)
 @pytest.mark.require_disk("cache_dev", DiskTypeSet([DiskType.optane]))
