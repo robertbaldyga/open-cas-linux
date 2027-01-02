@@ -16,7 +16,7 @@ from test_tools.udev import Udev
 from type_def.size import Size, Unit
 from storage_devices.disk import DiskType, DiskTypeSet
 from storage_devices.device import Device
-from api.cas import casadm, dmesg
+from api.cas import casadm
 from api.cas.cache_config import CleaningPolicy, CacheMode, CacheLineSize, SeqCutOffPolicy
 
 activation_time_threshold = timedelta(seconds=10)
@@ -106,8 +106,7 @@ def test_cache_activation_time(prefill):
                                      f"occupancy={stats.usage_stats.occupancy}%")
 
     with TestRun.step("Get metadata size"):
-        dmesg_out = TestRun.executor.run_expect_success("dmesg").stdout
-        md_size = dmesg.get_metadata_size_on_device(dmesg_out)
+        md_size = cache.get_metadata_size_on_disk()
 
     with TestRun.step("Stop the cache without flushing."):
         cache.stop(no_data_flush=True)

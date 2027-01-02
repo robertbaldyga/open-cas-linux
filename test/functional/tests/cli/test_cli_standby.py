@@ -1,13 +1,13 @@
 #
 # Copyright(c) 2019-2022 Intel Corporation
 # Copyright(c) 2024-2025 Huawei Technologies
-# Copyright(c) 2026 Unvertical
+# Copyright(c) 2026-2027 Unvertical
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
 import pytest
 
-from api.cas import casadm, casadm_parser, dmesg
+from api.cas import casadm, casadm_parser
 from api.cas.casadm import standby_init
 from api.cas.cli import casadm_bin, standby_init_cmd
 from core.test_run import TestRun
@@ -423,8 +423,7 @@ def test_activate_neg_cache_line_size():
                                           cache_line_size=active_cls)
 
     with TestRun.step("Get metadata size"):
-        dmesg_out = TestRun.executor.run_expect_success("dmesg").stdout
-        md_size = dmesg.get_metadata_size_on_device(dmesg_out)
+        md_size = active_cache.get_metadata_size_on_disk()
 
     with TestRun.step("Dump the metadata of the cache"):
         dump_file_path = "/tmp/test_activate_corrupted.dump"
